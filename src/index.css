@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0A0A0F;
+  --color-foreground: #FFFFFF;
+  --color-neon-blue: #00F3FF;
+  --color-neon-purple: #BC13FE;
+  --color-neon-cyan: #00FFFF;
+  --color-neon-pink: #FF00E5;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-neon-blue/30;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-glass backdrop-blur-xl border border-glass-border;
+  }
+  
+  .neon-glow-blue {
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+  }
+  
+  .neon-glow-purple {
+    box-shadow: 0 0 15px rgba(188, 19, 254, 0.5);
+  }
+
+  .neon-text-blue {
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.8);
+  }
+
+  .neon-text-purple {
+    text-shadow: 0 0 10px rgba(188, 19, 254, 0.8);
+  }
+
+  .cyber-grid {
+    background-image: linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
